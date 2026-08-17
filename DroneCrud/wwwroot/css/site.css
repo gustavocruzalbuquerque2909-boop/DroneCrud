@@ -1,0 +1,158 @@
+/* =========================================
+   ESTILOS GLOBAIS
+   ========================================= */
+body {
+    background-color: #f4f7f6; /* Fundo cinza bem claro para destacar as telas brancas */
+    font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    color: #333;
+}
+
+/* =========================================
+   CABEÇALHO / NAVBAR
+   ========================================= */
+.navbar {
+    background-color: #ffffff !important;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03) !important;
+    border-bottom: none !important;
+    padding: 15px 0;
+}
+
+.navbar-brand {
+    font-weight: 800;
+    color: #2c3e50 !important;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.nav-link {
+    font-weight: 500;
+    color: #6c757d !important;
+    transition: color 0.3s ease;
+    position: relative;
+    margin-right: 15px;
+}
+
+    .nav-link:hover {
+        color: #4e73df !important; /* Azul moderno no hover */
+    }
+
+    /* Efeito de sublinhado animado nos links do menu */
+    .nav-link::after {
+        content: '';
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: 0;
+        left: 0;
+        background-color: #4e73df;
+        transition: width 0.3s ease;
+    }
+
+    .nav-link:hover::after {
+        width: 100%;
+    }
+
+/* =========================================
+   CONTAINER PRINCIPAL (Telas de CRUD)
+   ========================================= */
+main {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15); /* Sombra estilo dashboard */
+    margin-top: 20px;
+    margin-bottom: 40px;
+}
+
+/* =========================================
+   BOTÕES
+   ========================================= */
+.btn {
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.2s ease-in-out;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+    /* Efeito de "levantar" o botão ao passar o mouse */
+    .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    }
+
+.btn-primary {
+    background-color: #4e73df;
+    border-color: #4e73df;
+}
+
+.btn-success {
+    background-color: #1cc88a;
+    border-color: #1cc88a;
+}
+
+.btn-danger {
+    background-color: #e74a3b;
+    border-color: #e74a3b;
+}
+
+/* =========================================
+   TABELAS (Para a listagem de Drones)
+   ========================================= */
+.table {
+    background-color: #ffffff;
+    border-radius: 10px;
+    overflow: hidden; /* Mantém as bordas arredondadas com a cor do cabeçalho */
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    margin-top: 20px;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+    .table thead th {
+        background-color: #2c3e50; /* Azul escuro profissional para o cabeçalho */
+        color: #ffffff;
+        border-bottom: none;
+        padding: 15px;
+        font-weight: 600;
+    }
+
+    .table tbody td {
+        vertical-align: middle;
+        padding: 15px;
+        border-bottom: 1px solid #e3e6f0;
+    }
+
+    .table tbody tr:hover {
+        background-color: #f8f9fc; /* Cor de destaque ao passar o mouse na linha */
+    }
+
+/* =========================================
+   FORMULÁRIOS (Cadastro e Edição)
+   ========================================= */
+.form-control {
+    border-radius: 8px;
+    padding: 12px 15px;
+    border: 1px solid #d1d3e2;
+    transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+    .form-control:focus {
+        border-color: #bac8f3;
+        box-shadow: 0 0 0 0.2rem rgba(78, 115, 223, 0.25);
+    }
+
+label.control-label {
+    font-weight: 600;
+    color: #5a5c69;
+    margin-bottom: 5px;
+}
+
+/* =========================================
+   RODAPÉ
+   ========================================= */
+.footer {
+    background-color: #ffffff;
+    border-top: 1px solid #e3e6f0 !important;
+    padding: 20px 0;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.02);
+}

@@ -1,0 +1,45 @@
+﻿@model IEnumerable<DroneCrud.Models.Drone>
+
+@{
+    ViewData["Title"] = "Lista de Drones";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4 mt-3">
+    <h2 class="fw-bold" style="color: #2c3e50;">Lista de Drones</h2>
+
+    <!-- Botão de Cadastrar Novo estilizado -->
+    <a asp-action="Create" class="btn btn-success shadow-sm px-4 fw-bold">
+         Cadastrar Novo
+    </a>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-hover align-middle shadow-sm">
+        <thead class="text-white" style="background-color: #2c3e50;">
+            <tr>
+                <th>@Html.DisplayNameFor(model => model.Modelo)</th>
+                <th>@Html.DisplayNameFor(model => model.Preco)</th>
+                <th>@Html.DisplayNameFor(model => model.Helice)</th>
+                <th>@Html.DisplayNameFor(model => model.DataCadastro)</th>
+                <th class="text-center">Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td class="fw-bold">@Html.DisplayFor(modelItem => item.Modelo)</td>
+                    <td>@Html.DisplayFor(modelItem => item.Preco)</td>
+                    <td>@Html.DisplayFor(modelItem => item.Helice)</td>
+                    <td>@Html.DisplayFor(modelItem => item.DataCadastro)</td>
+                    <td class="text-center">
+                        <!-- Links de ação transformados em botões menores (btn-sm) -->
+                        <a asp-action="Edit" asp-route-id="@item.IdDrone" class="btn btn-sm btn-outline-primary mx-1">Editar</a>
+                        <a asp-action="Details" asp-route-id="@item.IdDrone" class="btn btn-sm btn-outline-info mx-1">Detalhes</a>
+                        <a asp-action="Delete" asp-route-id="@item.IdDrone" class="btn btn-sm btn-outline-danger mx-1">Excluir</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

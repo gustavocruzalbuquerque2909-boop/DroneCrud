@@ -1,0 +1,36 @@
+﻿@model DroneCrud.Models.Drone
+
+@{
+    ViewData["Title"] = "Deletar Drone";
+}
+
+<div class="row justify-content-center mt-4">
+    <div class="col-md-8 col-lg-6">
+
+        <div class="alert alert-danger text-center shadow-sm fw-bold border-0" role="alert">
+            ⚠️ Tem certeza que deseja deletar este Drone permanentemente?
+        </div>
+
+        <div class="card shadow-sm border-0 rounded-3 border-danger">
+            <div class="card-header text-white text-center py-3 rounded-top bg-danger">
+                <h4 class="mb-0 fw-bold">Excluir Registro</h4>
+            </div>
+
+            <div class="card-body p-4 p-md-5">
+                <div class="row mb-3 text-center">
+                    <h2 class="fw-bold">@Html.DisplayFor(model => model.Modelo)</h2>
+                    <p class="text-muted fs-5">Valor: R$ @Html.DisplayFor(model => model.Preco)</p>
+                </div>
+
+                <hr class="mb-4">
+
+                <form asp-action="Delete" class="d-flex justify-content-between">
+                    <input type="hidden" asp-for="IdDrone" />
+
+                    <a asp-action="Index" class="btn btn-outline-secondary px-4 py-2 fw-bold">Cancelar</a>
+                    <button type="submit" class="btn btn-danger px-5 py-2 fw-bold shadow-sm">Sim, Deletar</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

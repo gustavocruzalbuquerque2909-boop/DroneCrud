@@ -1,0 +1,63 @@
+﻿@model DroneCrud.Models.Drone
+
+@{
+    ViewData["Title"] = "Editar Drone";
+}
+
+<div class="row justify-content-center mt-4">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow-sm border-0 rounded-3">
+            <div class="card-header text-white text-center py-3 rounded-top" style="background-color: #312e81;">
+                <h4 class="mb-0 fw-bold">Editar Drone: @Model.Modelo</h4>
+            </div>
+
+            <div class="card-body p-4 p-md-5">
+                <form asp-action="Edit">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                    <!-- ID OCULTO (Necessário para a edição funcionar) -->
+                    <input type="hidden" asp-for="IdDrone" />
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Modelo" class="form-label">Modelo do Drone</label>
+                            <input asp-for="Modelo" class="form-control form-control-lg" />
+                            <span asp-validation-for="Modelo" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Preco" class="form-label">Preço (R$)</label>
+                            <input asp-for="Preco" type="number" step="0.01" class="form-control form-control-lg" />
+                            <span asp-validation-for="Preco" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Helice" class="form-label">Qtd. de Hélices</label>
+                            <input asp-for="Helice" type="number" class="form-control form-control-lg" />
+                            <span asp-validation-for="Helice" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <label asp-for="DataCadastro" class="form-label">Data de Cadastro</label>
+                            <input asp-for="DataCadastro" type="datetime-local" class="form-control form-control-lg" />
+                            <span asp-validation-for="DataCadastro" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <hr class="mb-4">
+
+                    <div class="d-flex justify-content-between align-items-center">
+                        <a asp-action="Index" class="btn btn-outline-secondary px-4 py-2 fw-bold">Cancelar</a>
+                        <button type="submit" class="btn btn-primary px-5 py-2 fw-bold shadow-sm">Salvar Alterações</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

@@ -1,0 +1,22 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center" style="margin-top: 100px;">
+    <h1 class="display-4 fw-bold">Sistema para cadastro de drones</h1>
+    
+
+    <div class="mt-5">
+        <!-- Botão para a Lista de Drones -->
+        <a asp-controller="Drone" asp-action="Index" class="btn btn-primary btn-lg mx-3 px-4 py-3">
+             Ver Lista de Drones
+        </a>
+
+        <!-- Botão para o Cadastro de Drones -->
+        <a asp-controller="Drone" asp-action="Create" class="btn btn-success btn-lg mx-3 px-4 py-3">
+             Cadastrar Novo Drone
+        </a>
+    </div>
+</div>
+
+
